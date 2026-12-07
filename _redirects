@@ -12,3 +12,7 @@
 /location/                /location.html                                                                  301
 /hours                    /location.html                                                                  301
 /hours/                   /location.html                                                                  301
+/thanksgiving-takeout.html        /menu.html     301
+/thanksgiving-takeout             /menu.html     301
+/thanksgiving-reservations.html   /index.html    301
+/thanksgiving-reservations        /index.html    301
