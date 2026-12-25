@@ -155,70 +155,85 @@
     .hero-media { height: 50vh; }
   }
 
-  /* ---------- Holiday Modal ---------- */
+  /* ---------- Holiday Modal (Centered Single Card) ---------- */
   .modal-overlay {
     position: fixed; inset: 0; z-index: 3000;
     background: rgba(27, 24, 18, 0.85);
     display: none; align-items: center; justify-content: center;
-    padding: 2vw;
+    padding: 4vw;
     opacity: 0; transition: opacity 0.4s ease;
   }
   .modal-overlay.active { display: flex; opacity: 1; }
   
   .modal-card {
     background: var(--paper); color: var(--ink);
-    display: flex; width: 100%; max-width: 960px;
-    border-radius: 8px; overflow: hidden;
+    display: flex; flex-direction: column; width: 100%; max-width: 520px;
+    max-height: 92vh; overflow-y: auto;
+    border-radius: 8px;
     box-shadow: 0 10px 40px rgba(0,0,0,0.5);
     position: relative;
     transform: translateY(20px); transition: transform 0.4s ease;
   }
   .modal-overlay.active .modal-card { transform: translateY(0); }
-
-  .modal-image { width: 50%; position: relative; background: var(--paper); display: flex; align-items: center; justify-content: center; }
-  .modal-image img { width: 100%; height: 100%; object-fit: cover; }
   
   .modal-content {
-    width: 50%; padding: 4rem 3rem;
+    width: 100%; padding: 3rem 2.75rem 2.5rem;
     display: flex; flex-direction: column; justify-content: center;
   }
   .modal-content h2 {
-    font-size: 2.6rem; font-weight: 700;
-    color: var(--wine); margin-bottom: 1.2rem; line-height: 1.1;
+    font-family: var(--display);
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--wine); margin-bottom: 1.25rem; line-height: 1.12;
+    text-align: center;
   }
-  .modal-content p {
-    font-size: 1.25rem; line-height: 1.6; color: var(--ink); font-weight: 500; margin-bottom: 2.5rem;
+  .holiday-hours-group {
+    margin-bottom: 1.1rem;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .holiday-hours-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.28rem 0;
+    border-bottom: 1px dotted rgba(27,24,18,0.16);
+  }
+  .holiday-hours-row:last-child {
+    border-bottom: none;
+  }
+  .holiday-hours-row .closed {
+    color: var(--wine);
+    font-weight: 700;
   }
   
   .modal-btn {
     background: var(--wine); color: var(--paper);
-    padding: 1.2rem 2.5rem; font-size: 1.25rem; font-weight: 700;
+    padding: 0.9rem 1.8rem; font-size: 1.05rem; font-weight: 500;
     border: none; border-radius: 4px; cursor: pointer;
     text-align: center; width: fit-content; text-decoration: none;
     transition: background 0.2s, transform 0.2s;
     display: inline-block;
     white-space: nowrap;
+    align-self: center;
   }
   .modal-btn:hover { background: var(--wine-light); transform: translateY(-2px); color: var(--paper); }
 
   .modal-close {
-    position: absolute; top: 1rem; right: 1rem;
+    position: absolute; top: 0.75rem; right: 0.75rem;
     background: rgba(243, 239, 231, 0.9); border: none;
-    font-size: 2.8rem; font-weight: 700; border-radius: 50%;
+    font-size: 2.2rem; font-weight: 700; border-radius: 50%;
     color: var(--wine); cursor: pointer; line-height: 1;
-    z-index: 10; width: 60px; height: 60px;
+    z-index: 10; width: 46px; height: 46px;
     display: flex; align-items: center; justify-content: center;
     transition: background 0.2s, color 0.2s, transform 0.2s;
   }
   .modal-close:hover { background: var(--wine); color: var(--paper); transform: scale(1.05); }
 
   @media (max-width: 768px) {
-    .modal-card { flex-direction: column; max-height: 90vh; overflow-y: auto; }
-    .modal-image { width: 100%; height: 300px; }
-    .modal-content { width: 100%; padding: 2.5rem 1.5rem; }
-    .modal-content h2 { font-size: 2.2rem; }
-    .modal-content p { font-size: 1.15rem; }
-    .modal-close { top: 0.5rem; right: 0.5rem; width: 50px; height: 50px; font-size: 2.4rem; background: rgba(243, 239, 231, 0.95); }
+    .modal-content { padding: 2.75rem 1.5rem 2rem; }
+    .modal-content h2 { font-size: 1.9rem; }
+    .holiday-hours-group { font-size: 0.94rem; }
   }
 
   /* ---------- Footer Base Classes ---------- */
@@ -542,16 +557,30 @@
   <div class="modal-card">
     <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
     
-    <div class="modal-image">
-      <img src="holiday_party.jpg" alt="Holiday Event at The Bird" loading="lazy" width="480" height="600">
-    </div>
-    
     <div class="modal-content">
-      <h2>Celebrate the<br>Holidays at<br><span style="font-size: 1.15em; line-height: 1;">The Bird</span></h2>
-      <p>Host your festive gathering where rustic character meets seasonal warmth. Our expansive downstairs room features exposed brick, holiday lights, and a real, fresh-cut Christmas tree, opening up directly to an enclosed patio for a beautiful indoor-outdoor flow. It is the perfect flexible setting for company holiday parties and lively family reunions. Dates for the season are filling up fast.</p>
+      <h2>Holiday Hours</h2>
       
-      <!-- CTA Updated to Click-to-Call -->
-      <a href="tel:707-542-0861" class="modal-btn" style="align-self: center; color: #FFFFFF; font-weight: 500;">Call <span style="font-weight: 800;">(707) 542-0861</span> to Book</a>
+      <div class="holiday-hours-group">
+        <div class="holiday-hours-row"><span>Monday, Dec. 21</span><span class="closed">CLOSED</span></div>
+        <div class="holiday-hours-row"><span>Tuesday, Dec. 22</span><span>12:00 to 9:00 PM</span></div>
+        <div class="holiday-hours-row"><span>Wednesday, Dec. 23</span><span>12:00 to 9:00 PM</span></div>
+        <div class="holiday-hours-row"><span>Thursday, Dec. 24</span><span>12:00 to 8:00 PM</span></div>
+        <div class="holiday-hours-row"><span>Friday, Dec. 25</span><span class="closed">CLOSED</span></div>
+        <div class="holiday-hours-row"><span>Saturday, Dec. 26</span><span class="closed">CLOSED</span></div>
+        <div class="holiday-hours-row"><span>Sunday, Dec. 27</span><span>12:00 to 7:00 PM</span></div>
+      </div>
+
+      <div class="holiday-hours-group" style="margin-bottom: 1.75rem;">
+        <div class="holiday-hours-row"><span>Monday, Dec. 28</span><span class="closed">CLOSED</span></div>
+        <div class="holiday-hours-row"><span>Tuesday, Dec. 29</span><span>12:00 to 9:00 PM</span></div>
+        <div class="holiday-hours-row"><span>Wednesday, Dec. 30</span><span>12:00 to 9:00 PM</span></div>
+        <div class="holiday-hours-row"><span>Thursday, Dec. 31</span><span>12:00 to 9:00 PM</span></div>
+        <div class="holiday-hours-row"><span>Friday, Jan. 1</span><span class="closed">CLOSED</span></div>
+        <div class="holiday-hours-row"><span>Saturday, Jan. 2</span><span>12:00 to 9:00 PM</span></div>
+        <div class="holiday-hours-row"><span>Sunday, Jan. 3</span><span>12:00 to 7:00 PM</span></div>
+      </div>
+      
+      <a href="tel:707-542-0861" class="modal-btn">Call <span style="font-weight: 800;">(707) 542-0861</span></a>
     </div>
   </div>
 </div>
@@ -606,7 +635,7 @@
       return null;
     }
 
-    const modalDismissed = getCookie("holidayModalDismissed");
+    const modalDismissed = getCookie("holidayHoursModalDismissed");
     
     if (!modalDismissed) {
       setTimeout(() => {
@@ -616,7 +645,7 @@
 
     function closeModal() {
       modal.classList.remove('active');
-      setCookie("holidayModalDismissed", "true", 7);
+      setCookie("holidayHoursModalDismissed", "true", 7);
     }
 
     closeBtn.addEventListener('click', closeModal);
